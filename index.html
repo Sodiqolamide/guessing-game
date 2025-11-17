@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+</head>
+
+<body>
+    <div style="
+        width: 20%;
+        margin: 20px auto;
+        background-color: rgb(245, 245, 245);
+        box-shadow: 20px 20px 20px 1px rgb(205, 206, 205);
+        padding: 50px;
+        border-radius: 10px;
+      ">
+        <h2 style="font-size: 1.12em;">Guess a number between 0 and 9</h2>
+
+        <input type="text" id="inp" style="
+            width: 95%;
+            border: 0.2px solid rgba(54, 53, 53, 0.192);
+            padding: 10px;
+            margin: auto;
+            border-radius: 4px;
+          " />
+        <br><br>
+        <button onclick="guess()"
+            style="border: none; font-size: 1.em; padding: 5px 20px; color: #ffff; background-color: green; border-radius: 3.6px;">Guess</button>
+        <br><br>
+        <h2 id="display">Answer</h2>
+        <p id="paragraph"></p>
+        <p id="correct"></p>
+
+    </div>
+</body>
+<script>
+
+    function guess() {
+        let numberRandom = document.getElementById('inp');
+        numberRandom = +numberRandom.value;
+        console.log(numberRandom);
+        const answer = (Math.floor(Math.random() * 10));
+        console.log(answer);
+        const paragraph = document.getElementById('paragraph');
+        paragraph.innerText = `The computer guessed ${answer} and you guessed ${numberRandom}`;
+        const correct = document.getElementById('correct');
+
+
+
+        if (numberRandom == answer && numberRandom <= 9) {
+            console.log('cheers!,you are right🥳');
+            correct.innerText = `Finally 🥳, you got it right!!!`;
+            correct.style.color = 'green';
+
+        } else if (numberRandom > 9) {
+            console.log('No☝️ input from 0-9');
+
+            correct.innerText = `No☝️ input from 0-9`;
+            alert('input between 0 and 9')
+
+        }
+        else if (numberRandom === "") {
+            correct.innerText = `how far? weytin be your problem😡. Parse in  number abegi`;
+
+
+        }
+        else {
+            console.log('try again 😔');
+            correct.innerText = `try again 😔`;
+            correct.style.color = 'red';
+
+        }
+
+
+    }
+
+
+</script>
+
+</html>
